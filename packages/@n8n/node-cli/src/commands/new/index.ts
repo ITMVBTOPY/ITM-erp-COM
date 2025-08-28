@@ -80,7 +80,7 @@ export default class New extends Command {
 		}
 
 		const config = (await template.prompts?.()) ?? {};
-		const packageManager = detectPackageManager() ?? 'npm';
+		const packageManager = (await detectPackageManager()) ?? 'npm';
 		const templateData: TemplateData = {
 			destinationPath: destination,
 			nodePackageName: nodeName,
@@ -114,7 +114,10 @@ export default class New extends Command {
 		}
 
 		note(
-			`Need help? Check out the docs: https://docs.n8n.io/integrations/creating-nodes/build/${type}-style-node/`,
+			`cd ./${nodeName} && ${packageManager} run dev
+
+📚 Documentation: https://docs.n8n.io/integrations/creating-nodes/build/${type}-style-node/
+💬 Community: https://community.n8n.io`,
 			'Next Steps',
 		);
 
